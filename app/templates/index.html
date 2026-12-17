@@ -1,0 +1,823 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ResearchX | Command Center</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+<style>
+:root {
+    --bg: #090b13;
+    --panel: rgba(22,26,42,.78);
+    --border: rgba(155,160,220,.16);
+    --text: #f4f4ff;
+    --muted: #9297b1;
+    --purple: #a28bff;
+    --cyan: #61d8ed;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background:
+      radial-gradient(ellipse at 50% 10%, #252044 0%, transparent 42%),
+      radial-gradient(ellipse at 90% 90%, #102c3d 0%, transparent 35%),
+      var(--bg);
+    color: var(--text);
+    font-family: Inter, "Segoe UI", sans-serif;
+}
+
+/* HEADER */
+
+.header {
+    min-height: 76px;
+    padding: 0 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    background: rgba(9,11,19,.75);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    backdrop-filter: blur(18px);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    font-size: 19px;
+    font-weight: 750;
+}
+
+.brand-icon {
+    width: 37px;
+    height: 37px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: linear-gradient(135deg,#9275ff,#42badf);
+}
+
+.brand span {
+    color: var(--purple);
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.header-link {
+    color: #a7abc0;
+    text-decoration: none;
+    font-size: 12px;
+}
+
+.header-link:hover {
+    color: var(--cyan);
+}
+
+.profile {
+    border-left: 1px solid var(--border);
+    padding-left: 20px;
+}
+
+.profile i {
+    color: var(--purple);
+    margin-right: 7px;
+}
+
+/* MAIN */
+
+.main {
+    width: min(1180px, 92%);
+    margin: auto;
+    padding: 38px 0 60px;
+}
+
+.eyebrow {
+    color: #b5a5ff;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.page-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 27px;
+}
+
+.page-heading h1 {
+    font-size: 27px;
+    font-weight: 750;
+    margin: 8px 0;
+    letter-spacing: -.8px;
+}
+
+.page-heading p {
+    color: var(--muted);
+    font-size: 12px;
+    margin: 0;
+}
+
+.launch-btn {
+    display: inline-block;
+    text-decoration: none;
+    color: white;
+    padding: 12px 18px;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 650;
+    background: linear-gradient(100deg,#846ce9,#398fce);
+    box-shadow: 0 5px 25px rgba(132,108,233,.2);
+}
+
+.launch-btn:hover {
+    color: white;
+    opacity: .88;
+}
+
+/* OVERVIEW */
+
+.section-heading {
+    font-size: 14px;
+    font-weight: 700;
+    margin: 32px 0 15px;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 15px;
+}
+
+.panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    backdrop-filter: blur(15px);
+}
+
+.stat-card {
+    padding: 20px;
+    transition: .2s;
+}
+
+.stat-card:hover,
+.agent-card:hover {
+    border-color: rgba(162,139,255,.5);
+    transform: translateY(-3px);
+}
+
+.stat-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.stat-icon {
+    width: 37px;
+    height: 37px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    color: var(--purple);
+    background: rgba(146,116,255,.13);
+    font-size: 17px;
+}
+
+.stat-value {
+    font-size: 29px;
+    font-weight: 750;
+    margin-top: 15px;
+}
+
+.stat-label {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 3px;
+}
+
+/* AGENT NETWORK */
+
+.agent-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 34px 0 15px;
+}
+
+.agent-heading h5 {
+    font-size: 14px;
+    font-weight: 700;
+    margin: 0;
+}
+
+.agent-heading span {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.agent-grid {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 13px;
+}
+
+.agent-card {
+    padding: 19px;
+    transition: .2s;
+}
+
+.agent-icon {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border-radius: 11px;
+    background: rgba(146,116,255,.14);
+    color: var(--purple);
+    font-size: 19px;
+    margin-bottom: 16px;
+}
+
+.agent-card h6 {
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 7px;
+}
+
+.agent-card p {
+    color: var(--muted);
+    font-size: 10px;
+    line-height: 1.7;
+    min-height: 34px;
+    margin: 0;
+}
+
+.agent-status {
+    display: inline-block;
+    margin-top: 13px;
+    padding: 5px 9px;
+    border-radius: 20px;
+    font-size: 9px;
+    color: #b9a8ff;
+    background: rgba(146,116,255,.10);
+}
+
+/* LOWER GRID */
+
+.content-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 17px;
+    margin-top: 32px;
+}
+
+.content-panel {
+    padding: 21px;
+    min-width: 0;
+}
+
+.panel-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.panel-heading h5 {
+    font-size: 13px;
+    font-weight: 700;
+    margin: 0;
+}
+
+.panel-heading span {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.mission-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11px;
+}
+
+.mission-table th {
+    color: var(--muted);
+    font-weight: 500;
+    text-align: left;
+    padding: 12px 9px;
+    border-bottom: 1px solid var(--border);
+}
+
+.mission-table td {
+    padding: 14px 9px;
+    border-bottom: 1px solid var(--border);
+    color: #d8d9eb;
+}
+
+.mission-table tr:last-child td {
+    border-bottom: none;
+}
+
+.mission-title {
+    font-weight: 600;
+    color: #f0efff;
+}
+
+.status-label {
+    display: inline-block;
+    background: rgba(97,216,237,.10);
+    color: var(--cyan);
+    padding: 5px 9px;
+    border-radius: 20px;
+    font-size: 9px;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 35px 10px;
+}
+
+.empty-state i {
+    font-size: 32px;
+    color: var(--purple);
+}
+
+.empty-state h6 {
+    font-size: 12px;
+    margin-top: 12px;
+}
+
+.empty-state p {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+/* QUICK ACTIONS */
+
+.action-link {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 15px 0;
+    color: #d7d8eb;
+    text-decoration: none;
+    border-bottom: 1px solid var(--border);
+}
+
+.action-link:last-child {
+    border-bottom: none;
+}
+
+.action-link:hover {
+    color: var(--cyan);
+}
+
+.action-icon {
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    border-radius: 9px;
+    background: rgba(146,116,255,.13);
+    color: var(--purple);
+}
+
+.action-link strong {
+    display: block;
+    font-size: 11px;
+}
+
+.action-link small {
+    display: block;
+    color: var(--muted);
+    font-size: 9px;
+    margin-top: 4px;
+}
+
+/* FOOTER */
+
+.footer {
+    text-align: center;
+    color: #72788e;
+    font-size: 10px;
+    margin-top: 45px;
+}
+
+@media(max-width:850px) {
+    .stats-grid,
+    .agent-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .content-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width:600px) {
+    .header {
+        padding: 13px 4%;
+    }
+
+    .header-right {
+        gap: 12px;
+    }
+
+    .header-link:first-child {
+        display: none;
+    }
+
+    .profile {
+        padding-left: 0;
+        border: none;
+    }
+
+    .main {
+        padding-top: 28px;
+    }
+
+    .page-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .page-heading h1 {
+        font-size: 23px;
+    }
+
+    .stats-grid {
+        gap: 10px;
+    }
+
+    .stat-card {
+        padding: 15px;
+    }
+
+    .agent-grid {
+        gap: 10px;
+    }
+
+    .agent-card {
+        padding: 14px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header class="header">
+
+    <div class="brand">
+        <div class="brand-icon">
+            <i class="bi bi-stars"></i>
+        </div>
+        <div>Research<span>X</span></div>
+    </div>
+
+    <div class="header-right">
+
+        <a href="{{ url_for('dashboard') }}" class="header-link">
+            Command Center
+        </a>
+
+        <a href="{{ url_for('home') }}" class="header-link">
+            Research Workspace
+        </a>
+
+        <div class="profile header-link">
+            <i class="bi bi-person-circle"></i>
+            {{ session.get('full_name', 'Researcher') }}
+        </div>
+
+        <a href="{{ url_for('logout') }}" class="header-link">
+            <i class="bi bi-box-arrow-right"></i>
+            Logout
+        </a>
+
+    </div>
+
+</header>
+
+
+<main class="main">
+
+    <!-- PAGE HEADING -->
+
+    <section class="page-heading">
+
+        <div>
+            <div class="eyebrow">RESEARCHX / INTELLIGENCE HUB</div>
+
+            <h1>
+                Welcome back,
+                <span style="color:#a28bff">
+                    {{ session.get('full_name', 'Researcher') }}
+                </span>
+            </h1>
+
+            <p>
+                Your research operations and AI agent workspace at a glance.
+            </p>
+        </div>
+
+        <a href="{{ url_for('home') }}" class="launch-btn">
+            <i class="bi bi-plus-lg me-2"></i>
+            New Research Mission
+        </a>
+
+    </section>
+
+
+    <!-- STATISTICS -->
+
+    <div class="section-heading">
+        <i class="bi bi-bar-chart-line me-2" style="color:#a28bff"></i>
+        Research Overview
+    </div>
+
+    <section class="stats-grid">
+
+        <div class="panel stat-card">
+            <div class="stat-top">
+                <div class="stat-icon">
+                    <i class="bi bi-collection"></i>
+                </div>
+                <i class="bi bi-activity" style="color:#61d8ed"></i>
+            </div>
+
+            <div class="stat-value">{{ stats.total }}</div>
+            <div class="stat-label">Total Research Missions</div>
+        </div>
+
+        <div class="panel stat-card">
+            <div class="stat-top">
+                <div class="stat-icon">
+                    <i class="bi bi-check2-circle"></i>
+                </div>
+                <i class="bi bi-stars" style="color:#61d8ed"></i>
+            </div>
+
+            <div class="stat-value">{{ stats.completed }}</div>
+            <div class="stat-label">Completed Missions</div>
+        </div>
+
+        <div class="panel stat-card">
+            <div class="stat-top">
+                <div class="stat-icon">
+                    <i class="bi bi-arrow-repeat"></i>
+                </div>
+                <i class="bi bi-cpu" style="color:#61d8ed"></i>
+            </div>
+
+            <div class="stat-value">{{ stats.active }}</div>
+            <div class="stat-label">Active Missions</div>
+        </div>
+
+        <div class="panel stat-card">
+            <div class="stat-top">
+                <div class="stat-icon">
+                    <i class="bi bi-file-earmark-richtext"></i>
+                </div>
+                <i class="bi bi-stars" style="color:#61d8ed"></i>
+            </div>
+
+            <div class="stat-value">{{ stats.reports }}</div>
+            <div class="stat-label">Generated Reports</div>
+        </div>
+
+    </section>
+
+
+    <!-- AGENT NETWORK -->
+
+    <section id="agents">
+
+        <div class="agent-heading">
+            <h5>
+                <i class="bi bi-diagram-3 me-2" style="color:#a28bff"></i>
+                Multi-Agent Network
+            </h5>
+
+            <span>RESEARCHX AGENT ARCHITECTURE</span>
+        </div>
+
+        <div class="agent-grid">
+
+            <div class="panel agent-card">
+                <div class="agent-icon">
+                    <i class="bi bi-compass"></i>
+                </div>
+
+                <h6>Planner Agent</h6>
+
+                <p>
+                    Converts research objectives into structured plans and tasks.
+                </p>
+
+                <span class="agent-status">Architecture Defined</span>
+            </div>
+
+            <div class="panel agent-card">
+                <div class="agent-icon">
+                    <i class="bi bi-search"></i>
+                </div>
+
+                <h6>Researcher Agent</h6>
+
+                <p>
+                    Collects relevant information and organizes research sources.
+                </p>
+
+                <span class="agent-status">Architecture Defined</span>
+            </div>
+
+            <div class="panel agent-card">
+                <div class="agent-icon">
+                    <i class="bi bi-brain"></i>
+                </div>
+
+                <h6>Analyst Agent</h6>
+
+                <p>
+                    Evaluates collected information and identifies key insights.
+                </p>
+
+                <span class="agent-status">Architecture Defined</span>
+            </div>
+
+            <div class="panel agent-card">
+                <div class="agent-icon">
+                    <i class="bi bi-file-earmark-richtext"></i>
+                </div>
+
+                <h6>Writer Agent</h6>
+
+                <p>
+                    Organizes research findings into structured reports.
+                </p>
+
+                <span class="agent-status">Architecture Defined</span>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- MISSIONS AND QUICK ACTIONS -->
+
+    <section class="content-grid">
+
+        <div class="panel content-panel" id="missions">
+
+            <div class="panel-heading">
+                <h5>
+                    <i class="bi bi-clock-history me-2" style="color:#a28bff"></i>
+                    Recent Research Missions
+                </h5>
+
+                <span>LAST 5 MISSIONS</span>
+            </div>
+
+            {% if recent_missions %}
+
+            <div class="table-responsive">
+
+                <table class="mission-table">
+
+                    <thead>
+                        <tr>
+                            <th>Research Topic</th>
+                            <th>Status</th>
+                            <th>Created</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for mission in recent_missions %}
+
+                        <tr>
+                            <td class="mission-title">
+                                {{ mission.mission_title }}
+                            </td>
+
+                            <td>
+                                <span class="status-label">
+                                    {{ mission.status }}
+                                </span>
+                            </td>
+
+                            <td>
+                                {{ mission.created_at.strftime('%d %b %Y') if mission.created_at else '-' }}
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            {% else %}
+
+            <div class="empty-state">
+                <i class="bi bi-folder2-open"></i>
+                <h6>No Research Missions Found</h6>
+                <p>Your research missions will appear here.</p>
+
+                <a href="{{ url_for('home') }}" class="launch-btn">
+                    Start Your First Mission
+                </a>
+            </div>
+
+            {% endif %}
+
+        </div>
+
+
+        <!-- QUICK ACCESS -->
+
+        <div class="panel content-panel" id="reports">
+
+            <div class="panel-heading">
+                <h5>
+                    <i class="bi bi-lightning-charge me-2" style="color:#a28bff"></i>
+                    Quick Access
+                </h5>
+            </div>
+
+            <a href="{{ url_for('home') }}" class="action-link">
+
+                <div class="action-icon">
+                    <i class="bi bi-plus-lg"></i>
+                </div>
+
+                <div>
+                    <strong>New Research</strong>
+                    <small>Start a new research session</small>
+                </div>
+
+            </a>
+
+            <a href="#missions" class="action-link">
+
+                <div class="action-icon">
+                    <i class="bi bi-folder2-open"></i>
+                </div>
+
+                <div>
+                    <strong>Research History</strong>
+                    <small>View your recent missions</small>
+                </div>
+
+            </a>
+
+            <a href="#agents" class="action-link">
+
+                <div class="action-icon">
+                    <i class="bi bi-diagram-3"></i>
+                </div>
+
+                <div>
+                    <strong>Agent Architecture</strong>
+                    <small>Explore the four specialized agents</small>
+                </div>
+
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <footer class="footer">
+        RESEARCHX · INTELLIGENCE BEYOND ANSWERS
+    </footer>
+
+</main>
+
+</body>
+</html>

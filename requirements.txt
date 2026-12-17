@@ -1,0 +1,12 @@
+
+
+groq
+tavily-python
+mysql-connector-python
+python-dotenv
+pandas
+reportlab
+pypdf
+rich
+pydantic
+requests
