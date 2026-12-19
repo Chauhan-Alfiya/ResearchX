@@ -16,6 +16,7 @@ app = Flask(
 app.secret_key = SECRET_KEY
 
 
+#
 # HOME PAGE
 @app.route("/", methods=["GET", "POST"])
 def home():
@@ -35,8 +36,10 @@ def home():
             except Exception as e:
                 answer = f"Error: {e}"
 
-    return render_template("index.html", answer=answer)
-
+    return render_template(
+        "index.html",
+        answer=answer
+    )
 
 # USER REGISTRATION
 @app.route("/register", methods=["GET", "POST"])

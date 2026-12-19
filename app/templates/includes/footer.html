@@ -1,0 +1,372 @@
+
+<!-- ================= RESEARCHX FOOTER ================= -->
+
+<style>
+.main-footer {
+    position: relative;
+    margin-top: 65px;
+    padding: 55px 0 22px;
+    background:
+        radial-gradient(ellipse at 15% 0%, rgba(162,139,255,.13), transparent 40%),
+        radial-gradient(ellipse at 90% 100%, rgba(97,216,237,.09), transparent 38%),
+        #0c1020;
+    border-top: 1px solid rgba(155,160,220,.16);
+}
+
+.footer-container {
+    width: min(1180px, 92%);
+    margin: auto;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1.1fr;
+    gap: 40px;
+    margin-bottom: 42px;
+}
+
+/* BRAND */
+
+.footer-logo {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-bottom: 17px;
+}
+
+.footer-logo-icon {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    color: white;
+    font-size: 20px;
+    background: linear-gradient(135deg,#9275ff,#42badf);
+}
+
+.footer-logo h3 {
+    font-size: 23px;
+    font-weight: 750;
+    margin: 0;
+}
+
+.footer-logo h3 span {
+    color: #a28bff;
+}
+
+.footer-brand p {
+    color: #9297b1;
+    font-size: 12px;
+    line-height: 1.9;
+    max-width: 310px;
+    margin: 0;
+}
+
+/* COLUMNS */
+
+.footer-column h4 {
+    color: #f4f4ff;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 23px;
+    position: relative;
+}
+
+.footer-column h4::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -9px;
+    width: 27px;
+    height: 2px;
+    background: linear-gradient(90deg,#a28bff,#61d8ed);
+}
+
+.footer-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-links li {
+    margin-bottom: 13px;
+}
+
+.footer-links a {
+    color: #9297b1;
+    text-decoration: none;
+    font-size: 11px;
+    transition: .25s;
+}
+
+.footer-links a:hover {
+    color: #61d8ed;
+    padding-left: 4px;
+}
+
+/* SYSTEM INFO */
+
+.footer-info {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    color: #9297b1;
+    font-size: 11px;
+    line-height: 1.8;
+    margin-bottom: 15px;
+}
+
+.footer-info i {
+    color: #61d8ed;
+    font-size: 15px;
+}
+
+.footer-note {
+    margin-top: 20px;
+    padding: 12px;
+    border: 1px solid rgba(155,160,220,.16);
+    border-radius: 9px;
+    background: rgba(162,139,255,.06);
+    color: #a9acc2;
+    font-size: 10px;
+    line-height: 1.7;
+}
+
+.footer-note i {
+    color: #a28bff;
+    margin-right: 5px;
+}
+
+/* BOTTOM */
+
+.footer-bottom {
+    border-top: 1px solid rgba(155,160,220,.16);
+    padding-top: 21px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.footer-bottom p {
+    color: #737b95;
+    font-size: 10px;
+    margin: 0;
+}
+
+.footer-bottom-links {
+    display: flex;
+    gap: 20px;
+}
+
+.footer-bottom-links a {
+    color: #858ba3;
+    font-size: 10px;
+    text-decoration: none;
+    transition: .2s;
+}
+
+.footer-bottom-links a:hover {
+    color: #61d8ed;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px) {
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 35px;
+    }
+}
+
+@media(max-width:576px) {
+    .main-footer {
+        padding-top: 42px;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .footer-bottom-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 14px;
+    }
+}
+</style>
+
+
+<footer class="main-footer">
+
+    <div class="footer-container">
+
+        <div class="footer-grid">
+
+            <!-- BRAND -->
+
+            <div class="footer-brand">
+
+                <div class="footer-logo">
+
+                    <div class="footer-logo-icon">
+                        <i class="bi bi-stars"></i>
+                    </div>
+
+                    <h3>Research<span>X</span></h3>
+
+                </div>
+
+                <p>
+                    ResearchX is an autonomous multi-agent
+                    research system designed to simplify
+                    complex research through intelligent
+                    planning, information gathering,
+                    analysis and report generation.
+                </p>
+
+            </div>
+
+
+            <!-- PLATFORM -->
+
+            <div class="footer-column">
+
+                <h4>Platform</h4>
+
+                <ul class="footer-links">
+
+                    <li>
+                        <a href="{{ url_for('dashboard') }}">
+                            Command Center
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="{{ url_for('home') }}">
+                            Research Workspace
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="{{ url_for('dashboard') }}#missions">
+                            Research History
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="{{ url_for('dashboard') }}#reports">
+                            Reports
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+
+            <!-- AI AGENTS -->
+
+            <div class="footer-column">
+
+                <h4>AI Agent Network</h4>
+
+                <ul class="footer-links">
+
+                    <li>
+                        <a href="{{ url_for('dashboard') }}#agents">
+                            Planner Agent
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="{{ url_for('dashboard') }}#agents">
+                            Researcher Agent
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="{{ url_for('dashboard') }}#agents">
+                            Analyst Agent
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="{{ url_for('dashboard') }}#agents">
+                            Writer Agent
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+
+            <!-- SYSTEM INFORMATION -->
+
+            <div class="footer-column">
+
+                <h4>System Information</h4>
+
+                <div class="footer-info">
+                    <i class="bi bi-cpu"></i>
+                    <span>Multi-Agent Research Architecture</span>
+                </div>
+
+                <div class="footer-info">
+                    <i class="bi bi-diagram-3"></i>
+                    <span>Intelligent Task Coordination</span>
+                </div>
+
+                <div class="footer-info">
+                    <i class="bi bi-file-earmark-text"></i>
+                    <span>Structured Research Reports</span>
+                </div>
+
+                <div class="footer-note">
+                    <i class="bi bi-stars"></i>
+                    Transforming research objectives
+                    into organized knowledge.
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- COPYRIGHT -->
+
+        <div class="footer-bottom">
+
+            <p>
+                © 2026 ResearchX. All rights reserved.
+            </p>
+
+            <div class="footer-bottom-links">
+
+                <a href="{{ url_for('dashboard') }}">
+                    Dashboard
+                </a>
+
+                <a href="{{ url_for('home') }}">
+                    Research
+                </a>
+
+                <a href="{{ url_for('logout') }}">
+                    Logout
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</footer>
